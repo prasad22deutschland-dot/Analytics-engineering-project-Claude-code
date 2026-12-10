@@ -42,3 +42,10 @@
 - Method: days per airport as the unit; storm and aftermath each compared with normal days; two-sided tests; Holm correction within each hypothesis; α = 0.05.
 - Output: 8 CSV files and `analysis/results/summary.md`, identical on every re-run.
 - Verdicts: H1 supported (4/4 storm airports) · H2 partly supported (DEN shows no significant weather shift over 6 days) · H3 supported (pooled |rho| 0.31–0.40) · H4 supported (3/3 pieces of evidence: Southwest 47.7 % vs 4.8 % daily cancellations; PHX +17 points without a weather change; carrier share 36.5 % → 83.1 % in the aftermath).
+
+## Stage 6 · Visualise
+- `viz/theme.py`: one palette for PNGs and the dashboard; slots 1–3 checked colourblind-safe in light and dark mode with the dataviz validator.
+- `viz/chart_data.py`: one data function per chart, reading the marts (read-only) and the Stage 5 CSVs, so the visuals show exactly the analysed numbers.
+- `viz/make_charts.py` → `viz/charts/`: 01 day by day (small multiples: cancellation rate + minimum temperature per airport), 02 snow hours vs cancellation rate, 03 cancellations by reported cause (storm vs aftermath), 04 Southwest vs all other airlines.
+- `viz/build_dashboard.py` → `viz/dashboard.html`: self-contained (works offline, data embedded), 4 headline tiles, the same 4 charts with hover tooltips, keyboard support, a data table per chart, light and dark mode (add `#light` or `#dark` to the URL to force one), and a single-column layout on narrow screens.
+- Every PNG was opened and checked for label collisions; the dashboard was rendered in headless Edge in light, dark and narrow layouts.
