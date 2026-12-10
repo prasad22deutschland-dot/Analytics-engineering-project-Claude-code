@@ -15,7 +15,9 @@
 
 ![Southwest vs all other airlines](viz/charts/04_southwest_vs_others.png)
 
-More: [snow hours vs cancellations](viz/charts/02_weather_vs_cancellations.png) · [interactive dashboard](viz/dashboard.html) (download and open in a browser; works offline) · [full test results](analysis/results/summary.md)
+**[Open the interactive dashboard](https://prasad22deutschland-dot.github.io/Analytics-engineering-project-Claude-code/viz/dashboard.html)**: hover tooltips, data tables, light and dark mode.
+
+More: [snow hours vs cancellations](viz/charts/02_weather_vs_cancellations.png) · [full test results](analysis/results/summary.md) · [dashboard source](viz/dashboard.html) (a single file that also works offline)
 
 ---
 
