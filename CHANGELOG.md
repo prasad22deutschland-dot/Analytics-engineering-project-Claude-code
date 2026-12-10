@@ -29,3 +29,10 @@
 - Marts: `mart_elliott_airport_daily` (155 rows), `mart_elliott_airport_hourly` (3,720 rows), `mart_elliott_airline_daily` (527 rows, nationwide).
 - Delay metrics are calculated over operated flights only, so the 369 cancelled flights that carry a delay don't distort them.
 - `dbt build`: 83 of 83 passed (2 seeds, 7 models, 74 tests). Flight counts match from raw through prep to the hourly and daily marts (67,198 each).
+
+## Stage 4 · Test
+- 8 singular tests in `dbt/tests/`:
+  - integrity (error): raw = staging rows; departures equal across raw, prep and both marts; 24 weather hours per airport-day; 21/6/4 days per period; operated + cancelled = scheduled; cancellation reasons add up; all flights dated Dec 2022
+  - plausibility (warn): the control airport PHX has no snow or freezing hours
+- Generic test `value_between`, applied to cancellation rates in all 3 marts (error) and to temperature, wind, pressure, humidity and average delay (warn).
+- `dbt build`: 99 of 99 passed (90 tests, 0 warnings).

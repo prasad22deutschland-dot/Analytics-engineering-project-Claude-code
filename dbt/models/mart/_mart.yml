@@ -36,12 +36,19 @@ models:
         data_tests: [not_null]
       - name: cancel_rate
         description: flights_cancelled / flights_scheduled (null if no flights).
+        data_tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 1}
       - name: cancelled_weather
         description: Cancellations with BTS code B (weather).
       - name: cancelled_carrier
         description: Cancellations with BTS code A (airline's own cause).
       - name: avg_dep_delay_min
         description: Average departure delay of operated flights, minutes.
+        data_tests:
+          - value_between:
+              arguments: {min_value: -60, max_value: 600}
+              config: {severity: warn}
       - name: snow_hours
         description: Hours that day with a snow condition code.
       - name: weather_hours
@@ -76,6 +83,9 @@ models:
         data_tests: [not_null]
       - name: cancel_rate
         description: departures_cancelled / departures_scheduled (null if no departures).
+        data_tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 1}
 
   - name: mart_elliott_airline_daily
     description: >
@@ -103,4 +113,7 @@ models:
         data_tests: [not_null]
       - name: cancel_rate
         description: Share of the airline's flights cancelled that day.
-        data_tests: [not_null]
+        data_tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 0, max_value: 1}

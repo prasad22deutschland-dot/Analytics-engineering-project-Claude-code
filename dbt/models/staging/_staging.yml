@@ -57,10 +57,28 @@ models:
         data_tests: [not_null]
       - name: temp_c
         description: Air temperature in degrees Celsius.
+        data_tests:
+          - value_between:
+              arguments: {min_value: -50, max_value: 50}
+              config: {severity: warn}
       - name: wind_speed_kmh
         description: Average wind speed in km/h.
+        data_tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 200}
+              config: {severity: warn}
       - name: pressure_hpa
         description: Sea-level air pressure in hPa.
+        data_tests:
+          - value_between:
+              arguments: {min_value: 900, max_value: 1100}
+              config: {severity: warn}
+      - name: humidity_pct
+        description: Relative humidity in percent.
+        data_tests:
+          - value_between:
+              arguments: {min_value: 0, max_value: 100}
+              config: {severity: warn}
       - name: weather_code
         description: Meteostat condition code (coco); see seed_elliott_weather_codes.
         data_tests:
