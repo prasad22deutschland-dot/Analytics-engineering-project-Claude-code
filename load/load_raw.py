@@ -3,9 +3,11 @@
 - raw_flights:        all BTS rows, a fixed set of 37 source columns, every value as TEXT
 - raw_weather_hourly: one row per Meteostat JSON file, the API response untouched as JSONB
 
-Re-runnable: inside ONE transaction, the two tables are dropped, recreated and
-filled. If anything fails, everything rolls back and the old tables stay.
-Only the two tables in OWNED_TABLES are ever dropped.
+Re-runnable: inside ONE transaction, each table is created on the first run and
+emptied (TRUNCATE) and refilled on later runs. Tables are never dropped, so the
+dbt views built on top of them stay valid. If a table's columns no longer match,
+the script stops instead of dropping anything. If anything fails, everything
+rolls back and the old data stays. Only the tables in OWNED_TABLES are touched.
 
 Run:  .venv/python.exe load/load_raw.py
 """
@@ -24,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "extract"))
 from config import BTS_ZIP_NAME, FLIGHTS_RAW_DIR, WEATHER_RAW_DIR  # noqa: E402
 from db import get_settings, make_engine, require_writable_schema  # noqa: E402
 
-# The only tables this script may drop and recreate.
+# The only tables this script may create or empty.
 OWNED_TABLES = ("raw_flights", "raw_weather_hourly")
 
 # Source columns kept from the 110 in the BTS file (names as in the CSV header).
@@ -53,11 +55,27 @@ def read_flights_csv(zip_path: Path) -> pd.DataFrame:
     return df
 
 
-def recreate_table(cur, schema: str, table: str, columns_sql: sql.Composable) -> None:
-    assert table in OWNED_TABLES, f"not allowed to drop {table}"
+WEATHER_COLUMNS = ["airport_code", "station_id", "start_utc", "end_utc", "extracted_at_utc",
+                   "response", "_source_file", "_loaded_at"]
+
+
+def prepare_table(cur, schema: str, table: str, expected_columns: list[str],
+                  columns_sql: sql.Composable) -> None:
+    """Create the table on the first run; on later runs empty it for a full reload."""
+    assert table in OWNED_TABLES, f"not allowed to touch {table}"
     target = sql.Identifier(schema, table)
-    cur.execute(sql.SQL("DROP TABLE IF EXISTS {}").format(target))
-    cur.execute(sql.SQL("CREATE TABLE {} ({})").format(target, columns_sql))
+    cur.execute("SELECT column_name FROM information_schema.columns "
+                "WHERE table_schema = %s AND table_name = %s ORDER BY ordinal_position",
+                (schema, table))
+    existing = [row[0] for row in cur.fetchall()]
+    if not existing:
+        cur.execute(sql.SQL("CREATE TABLE {} ({})").format(target, columns_sql))
+    elif existing == expected_columns:
+        # TRUNCATE keeps the table, so dbt views that select from it stay valid.
+        cur.execute(sql.SQL("TRUNCATE TABLE {}").format(target))
+    else:
+        raise SystemExit(f"{schema}.{table} exists with different columns than this script loads. "
+                         f"Nothing was changed. Decide how to migrate it before re-running.")
 
 
 def load_flights(cur, schema: str) -> int:
@@ -68,7 +86,7 @@ def load_flights(cur, schema: str) -> int:
         [sql.SQL("{} TEXT").format(sql.Identifier(c)) for c in cols]
         + [sql.SQL("_loaded_at TIMESTAMPTZ NOT NULL DEFAULT now()")]
     )
-    recreate_table(cur, schema, "raw_flights", columns_sql)
+    prepare_table(cur, schema, "raw_flights", cols + ["_loaded_at"], columns_sql)
 
     buffer = io.StringIO()
     df.to_csv(buffer, index=False, header=False)
@@ -88,7 +106,7 @@ def load_weather(cur, schema: str) -> int:
         "response JSONB NOT NULL, _source_file TEXT NOT NULL, "
         "_loaded_at TIMESTAMPTZ NOT NULL DEFAULT now()"
     )
-    recreate_table(cur, schema, "raw_weather_hourly", columns_sql)
+    prepare_table(cur, schema, "raw_weather_hourly", WEATHER_COLUMNS, columns_sql)
 
     insert = sql.SQL(
         "INSERT INTO {} (airport_code, station_id, start_utc, end_utc, extracted_at_utc, "
@@ -124,7 +142,7 @@ def main() -> None:
             print(f"raw_weather_hourly: {n_weather} files inserted")
         conn.commit()
         print(f"committed to schema '{schema}'")
-    except Exception:
+    except BaseException:  # also SystemExit from prepare_table and Ctrl+C
         conn.rollback()
         print("load failed, rolled back: existing tables are unchanged")
         raise

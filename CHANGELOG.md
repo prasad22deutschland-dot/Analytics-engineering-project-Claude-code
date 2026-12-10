@@ -49,3 +49,9 @@
 - `viz/make_charts.py` → `viz/charts/`: 01 day by day (small multiples: cancellation rate + minimum temperature per airport), 02 snow hours vs cancellation rate, 03 cancellations by reported cause (storm vs aftermath), 04 Southwest vs all other airlines.
 - `viz/build_dashboard.py` → `viz/dashboard.html`: self-contained (works offline, data embedded), 4 headline tiles, the same 4 charts with hover tooltips, keyboard support, a data table per chart, light and dark mode (add `#light` or `#dark` to the URL to force one), and a single-column layout on narrow screens.
 - Every PNG was opened and checked for label collisions; the dashboard was rendered in headless Edge in light, dark and narrow layouts.
+
+## Stage 7 · Document
+- `run_pipeline.py`: extract → load → dbt build → analysis → charts in one command; `--from`, `--only`, `--list`; stops at the first failing step. The Meteostat API is called only with `--fetch-weather`; without it, the pipeline stops before loading if weather files are missing and prints the call count.
+- Fix in `load/load_raw.py`, found by the first full pipeline run: the load dropped `raw_flights`, which the dbt view `stg_elliott_flights` depends on. The tables are now created once and emptied and refilled (TRUNCATE + COPY) in one transaction. Nothing is dropped, and a column mismatch stops the script without changing anything.
+- Verified: a full run (103 s, 0 API calls, dbt 99/99) reproduces every committed result, chart and the dashboard byte for byte. With one weather file moved away, the API guard stops without calling the API.
+- `README.md`: findings first (answer, key charts, H1–H4 table, caveats), then architecture, setup, how to run, data quality, sources and structure.
