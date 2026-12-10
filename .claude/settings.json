@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "defaultMode": "plan",
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*.local)",
+      "Edit(./.env)",
+      "Bash(git push:*)",
+      "Bash(cat .env:*)",
+      "Bash(type .env:*)"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(dbt run:*)",
+      "Bash(dbt build:*)",
+      "Bash(python:*)"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+pandas==3.1.2
+numpy==2.5.5
+requests==2.34.2
+sqlalchemy==2.1.10
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+# dbt-core pinned explicitly: dbt-postgres allows pre-releases, so pip would otherwise pick a beta.
+dbt-core==1.12.8
+dbt-postgres==1.11.0
+matplotlib==3.11.2
+seaborn==0.13.2
+scipy==1.18.1
+jupyter==1.1.1

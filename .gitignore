@@ -1,0 +1,28 @@
+# Credentials
+.env
+.env.*
+!.env.example
+profiles.yml
+.claude/settings.local.json
+
+# Data (re-downloadable)
+data/raw/*
+!data/raw/.gitkeep
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+logs/
+
+# Editor / OS
+.vscode/
+.DS_Store
