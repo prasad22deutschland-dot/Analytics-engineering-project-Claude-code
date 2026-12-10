@@ -1,0 +1,4 @@
+id,evidence,result,detail
+E1,"Southwest cancelled significantly more than other airlines (storm + aftermath, nationwide)",True,"median daily rate 47.7 % vs 4.8 %, Wilcoxon p = 0.002, n = 10 days"
+E2,PHX (no storm) still had significantly more cancellations during the storm,True,"median daily rate 0.4 % → 17.7 %, p (Holm) = 0.006; significant weather changes at PHX: 0"
+E3,Carrier-caused share of cancellations rose after the weather cleared (storm airports),True,storm 36.5 % → aftermath 83.1 %

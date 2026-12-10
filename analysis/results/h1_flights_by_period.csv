@@ -1,0 +1,16 @@
+airport_code,airport_role,period,days,flights_scheduled,flights_cancelled,flights_operated,cancel_rate,avg_dep_delay_min
+BUF,storm,normal,21,1171,8,1163,0.00683177,12.4219
+BUF,storm,storm,6,315,186,129,0.590476,31.4783
+BUF,storm,aftermath,4,197,114,83,0.57868,17.6952
+DEN,storm,normal,21,15561,172,15389,0.0110533,15.8949
+DEN,storm,storm,6,4531,1303,3228,0.287574,84.3503
+DEN,storm,aftermath,4,3142,525,2617,0.167091,28.1068
+MDW,storm,normal,21,4688,19,4669,0.0040529,15.3403
+MDW,storm,storm,6,1320,656,664,0.49697,83.6327
+MDW,storm,aftermath,4,922,342,580,0.370933,23.571
+ORD,storm,normal,21,14227,69,14158,0.00484993,10.9446
+ORD,storm,storm,6,3891,625,3266,0.160627,56.5589
+ORD,storm,aftermath,4,2719,93,2626,0.0342038,16.0542
+PHX,control,normal,21,9827,47,9780,0.00478274,11.8543
+PHX,control,storm,6,2741,431,2310,0.157242,35.5581
+PHX,control,aftermath,4,1946,285,1661,0.146454,21.3914

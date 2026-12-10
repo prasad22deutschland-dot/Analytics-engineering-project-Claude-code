@@ -36,3 +36,9 @@
   - plausibility (warn): the control airport PHX has no snow or freezing hours
 - Generic test `value_between`, applied to cancellation rates in all 3 marts (error) and to temperature, wind, pressure, humidity and average delay (warn).
 - `dbt build`: 99 of 99 passed (90 tests, 0 warnings).
+
+## Stage 5 · Analyse
+- `analysis/`: `common.py` (read-only mart access in `READ ONLY` transactions, Mann–Whitney with effect size, Spearman, Holm correction), one script per hypothesis, and `run_analysis.py`.
+- Method: days per airport as the unit; storm and aftermath each compared with normal days; two-sided tests; Holm correction within each hypothesis; α = 0.05.
+- Output: 8 CSV files and `analysis/results/summary.md`, identical on every re-run.
+- Verdicts: H1 supported (4/4 storm airports) · H2 partly supported (DEN shows no significant weather shift over 6 days) · H3 supported (pooled |rho| 0.31–0.40) · H4 supported (3/3 pieces of evidence: Southwest 47.7 % vs 4.8 % daily cancellations; PHX +17 points without a weather change; carrier share 36.5 % → 83.1 % in the aftermath).

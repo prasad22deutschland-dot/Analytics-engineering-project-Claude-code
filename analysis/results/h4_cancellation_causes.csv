@@ -1,0 +1,16 @@
+airport_code,airport_role,period,flights_cancelled,cancelled_carrier,cancelled_weather,cancelled_nas,cancelled_security,cancelled_southwest,share_carrier,share_weather,share_nas,share_security,share_southwest
+BUF,storm,normal,8,1,3,4,0,1,0.125,0.375,0.5,0,0.125
+BUF,storm,storm,186,4,176,6,0,52,0.0215054,0.946237,0.0322581,0,0.27957
+BUF,storm,aftermath,114,23,90,1,0,37,0.201754,0.789474,0.00877193,0,0.324561
+DEN,storm,normal,172,36,125,11,0,42,0.209302,0.726744,0.0639535,0,0.244186
+DEN,storm,storm,1303,558,734,11,0,842,0.428243,0.563315,0.00844206,0,0.646201
+DEN,storm,aftermath,525,460,65,0,0,449,0.87619,0.12381,0,0,0.855238
+MDW,storm,normal,19,12,5,2,0,13,0.631579,0.263158,0.105263,0,0.684211
+MDW,storm,storm,656,338,314,4,0,616,0.515244,0.478659,0.00609756,0,0.939024
+MDW,storm,aftermath,342,339,3,0,0,339,0.991228,0.00877193,0,0,0.991228
+ORD,storm,normal,69,35,31,3,0,4,0.507246,0.449275,0.0434783,0,0.057971
+ORD,storm,storm,625,111,503,11,0,84,0.1776,0.8048,0.0176,0,0.1344
+ORD,storm,aftermath,93,70,23,0,0,59,0.752688,0.247312,0,0,0.634409
+PHX,control,normal,47,27,20,0,0,6,0.574468,0.425532,0,0,0.12766
+PHX,control,storm,431,303,123,5,0,321,0.703016,0.285383,0.0116009,0,0.74478
+PHX,control,aftermath,285,283,2,0,0,273,0.992982,0.00701754,0,0,0.957895

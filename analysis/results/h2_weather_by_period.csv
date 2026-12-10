@@ -1,0 +1,16 @@
+airport_code,airport_role,period,min_temp_c,max_wind_kmh,snow_hours,min_pressure_hpa
+BUF,storm,normal,-7.2,50,102,1005
+BUF,storm,storm,-15.6,72.4,88,981.8
+BUF,storm,aftermath,-7,32,23,1016
+DEN,storm,normal,-15,53.6,33,992.5
+DEN,storm,storm,-30,51.8,17,1003.6
+DEN,storm,aftermath,-8.3,33.5,11,991.2
+MDW,storm,normal,-12.2,40.7,6,997.1
+MDW,storm,storm,-22.8,48.2,17,1009.1
+MDW,storm,aftermath,-13.3,38.9,0,1008
+ORD,storm,normal,-12.2,42.5,34,996
+ORD,storm,storm,-22.2,46.4,37,1009
+ORD,storm,aftermath,-13.3,35.3,0,1006.9
+PHX,control,normal,3.3,33.5,0,1006.2
+PHX,control,storm,5,16.6,0,1015.7
+PHX,control,aftermath,8.9,25.9,0,1007.2
