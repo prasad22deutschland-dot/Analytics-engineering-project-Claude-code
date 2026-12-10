@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 profiles.yml
+!dbt/profiles.yml
 .claude/settings.local.json
 
 # Data (re-downloadable)

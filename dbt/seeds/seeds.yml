@@ -1,0 +1,42 @@
+version: 2
+
+seeds:
+  - name: seed_elliott_airports
+    description: >
+      The 5 departure airports in the study, their Meteostat weather station,
+      IANA time zone (to convert UTC weather to local time) and role.
+      PHX is the control airport (no storm).
+    columns:
+      - name: airport_code
+        description: FAA airport code.
+        data_tests: [unique, not_null]
+      - name: station_id
+        description: Meteostat station ID used for this airport's weather.
+        data_tests: [unique, not_null]
+      - name: iana_tz
+        description: IANA time zone name, e.g. America/Chicago.
+        data_tests: [not_null]
+      - name: role
+        description: storm = hit by Winter Storm Elliott, control = comparison airport.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [storm, control]
+
+  - name: seed_elliott_weather_codes
+    description: >
+      Meteostat weather condition codes (coco) with a label and two flags.
+      The API's snow column is empty for our stations, so snow comes from these codes.
+    columns:
+      - name: weather_code
+        description: Meteostat condition code 1-27.
+        data_tests: [unique, not_null]
+      - name: condition
+        description: Human-readable label, e.g. Light Snowfall.
+        data_tests: [not_null]
+      - name: is_snow
+        description: True for snowfall and snow showers (14, 15, 16, 21, 22).
+        data_tests: [not_null]
+      - name: is_freezing_precip
+        description: True for freezing fog, freezing rain and sleet (6, 10-13, 19, 20).
+        data_tests: [not_null]

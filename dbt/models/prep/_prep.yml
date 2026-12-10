@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: prep_elliott_flights
+    description: >
+      Flights departing the 5 study airports (DEN, ORD, MDW, BUF, PHX), one row per flight,
+      with storm period, local departure hour and a readable cancellation reason.
+    columns:
+      - name: flight_id
+        description: Unique flight key (from stg_elliott_flights).
+        data_tests: [unique, not_null]
+      - name: flight_date
+        description: Scheduled flight date, local time.
+        data_tests: [not_null]
+      - name: period
+        description: normal (1-20, 31 Dec), storm (21-26 Dec) or aftermath (27-30 Dec).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [normal, storm, aftermath]
+      - name: origin_airport
+        description: Departure airport, one of the 5 study airports.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('seed_elliott_airports')
+                field: airport_code
+      - name: airport_role
+        description: storm or control (PHX).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [storm, control]
+      - name: sched_dep_hour_local
+        description: Scheduled departure truncated to the hour, local time. Join key to weather.
+        data_tests: [not_null]
+      - name: is_cancelled
+        description: True if the flight was cancelled.
+        data_tests: [not_null]
+      - name: cancellation_reason
+        description: carrier, weather, national_air_system or security. Null if not cancelled.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [carrier, weather, national_air_system, security]
+      - name: is_operated
+        description: True if the flight was not cancelled. Delay metrics use only operated flights.
+        data_tests: [not_null]
+      - name: is_southwest
+        description: True for Southwest Airlines (WN), whose network collapsed in late December 2022.
+        data_tests: [not_null]
+
+  - name: prep_elliott_weather_hourly
+    description: >
+      Hourly weather per study airport converted to the airport's local time
+      (via the IANA time zone in seed_elliott_airports), 1-31 Dec local only.
+    columns:
+      - name: airport_hour_id
+        description: Airport code plus local hour.
+        data_tests: [unique, not_null]
+      - name: airport_code
+        description: Study airport.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('seed_elliott_airports')
+                field: airport_code
+      - name: observed_at_local
+        description: Start of the observation hour, local time at the airport.
+        data_tests: [not_null]
+      - name: period
+        description: normal, storm or aftermath (from the local date).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [normal, storm, aftermath]
+      - name: is_snow
+        description: True if the condition code is a snow code (14, 15, 16, 21, 22).
+        data_tests: [not_null]
+      - name: is_freezing_precip
+        description: True for freezing fog, freezing rain or sleet codes.
+        data_tests: [not_null]

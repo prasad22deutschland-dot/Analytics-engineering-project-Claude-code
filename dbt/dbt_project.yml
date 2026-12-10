@@ -1,0 +1,26 @@
+name: elliott
+version: "1.0.0"
+profile: elliott
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target"]
+
+# No custom schemas: everything lands in POSTGRES_SCHEMA (see profiles.yml).
+models:
+  elliott:
+    staging:
+      +materialized: view
+    prep:
+      +materialized: table
+    mart:
+      +materialized: table
+
+seeds:
+  elliott:
+    seed_elliott_airports:
+      +column_types:
+        station_id: text

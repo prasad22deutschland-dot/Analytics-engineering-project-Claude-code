@@ -18,3 +18,14 @@
   - `raw_flights`: all 557,095 BTS rows, 37 source columns (names lowercased), all TEXT, plus `_source_file`/`_loaded_at`. Loaded with `COPY` straight from the zip (~35 s, 169 MB).
   - `raw_weather_hourly`: 10 rows, one per Meteostat file, response kept as JSONB. Unpacks to 768 hours per airport.
 - Data notes for Stage 3: 369 of 30,582 cancelled flights still have a `depdelay` (they left the gate before being cancelled). The schema already holds coursework tables named `prep_flights`, `staging_airports` etc., so dbt model names must not clash with them.
+
+## Stage 3 · Transform (dbt)
+- dbt project in `dbt/`. `profiles.yml` has no secrets: it reads only `env_var()` values, so it is committed. `run_dbt.py` loads `.env`, refuses forbidden schemas, blocks `dbt debug` (it prints host and user) and turns off dbt usage tracking.
+- All models are named `*_elliott_*` so they never clash with the coursework tables in the schema (`prep_flights` etc.).
+- Seeds: `seed_elliott_airports` (station, IANA time zone, storm/control role) and `seed_elliott_weather_codes` (Meteostat `coco` codes → label, `is_snow` for 14/15/16/21/22, `is_freezing_precip` for 6/10–13/19/20).
+- Macros: `period_of()` (normal/storm/aftermath, defined once) and `hhmm_to_timestamp()` (turns `2400` into 00:00 of the next day).
+- Staging views: `stg_elliott_flights` (all 557,095 flights, typed, `flight_id` md5 key) and `stg_elliott_weather_hourly` (JSONB unpacked, 3,840 UTC hours).
+- Prep tables: `prep_elliott_flights` (67,198 departures from the 5 airports) and `prep_elliott_weather_hourly` (744 local hours per airport, converted from UTC to local time).
+- Marts: `mart_elliott_airport_daily` (155 rows), `mart_elliott_airport_hourly` (3,720 rows), `mart_elliott_airline_daily` (527 rows, nationwide).
+- Delay metrics are calculated over operated flights only, so the 369 cancelled flights that carry a delay don't distort them.
+- `dbt build`: 83 of 83 passed (2 seeds, 7 models, 74 tests). Flight counts match from raw through prep to the hourly and daily marts (67,198 each).

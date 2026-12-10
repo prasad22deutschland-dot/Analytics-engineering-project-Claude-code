@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_elliott_flights
+    description: >
+      All US flights in December 2022 (one row per flight), with types cast
+      and readable names. No filtering. Times are local to the airport.
+      Note: a few cancelled flights still carry a dep_delay_min (they left the
+      gate before being cancelled); delay metrics downstream use operated flights only.
+    columns:
+      - name: flight_id
+        description: md5 of flight date, airline, flight number, origin and scheduled departure.
+        data_tests: [unique, not_null]
+      - name: flight_date
+        description: Scheduled flight date (local time at origin).
+        data_tests: [not_null]
+      - name: airline_code
+        description: IATA code of the reporting airline (WN = Southwest).
+        data_tests: [not_null]
+      - name: origin_airport
+        description: Departure airport (FAA code).
+        data_tests: [not_null]
+      - name: dest_airport
+        description: Arrival airport (FAA code).
+        data_tests: [not_null]
+      - name: is_cancelled
+        description: True if the flight was cancelled.
+        data_tests: [not_null]
+      - name: is_diverted
+        description: True if the flight was diverted.
+        data_tests: [not_null]
+      - name: cancellation_code
+        description: A = carrier, B = weather, C = National Air System, D = security. Null if not cancelled.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [A, B, C, D]
+      - name: sched_dep_local
+        description: Scheduled departure timestamp, local time at the origin.
+        data_tests: [not_null]
+      - name: actual_dep_local
+        description: Scheduled departure plus departure delay. Null when the flight never departed.
+
+  - name: stg_elliott_weather_hourly
+    description: >
+      Hourly Meteostat observations in UTC, one row per station-hour,
+      unpacked from the raw JSON responses (1 Dec - 1 Jan UTC).
+    columns:
+      - name: weather_hour_id
+        description: Airport code plus UTC hour.
+        data_tests: [unique, not_null]
+      - name: airport_code
+        description: Airport this station belongs to.
+        data_tests: [not_null]
+      - name: observed_at_utc
+        description: Start of the observation hour, UTC.
+        data_tests: [not_null]
+      - name: temp_c
+        description: Air temperature in degrees Celsius.
+      - name: wind_speed_kmh
+        description: Average wind speed in km/h.
+      - name: pressure_hpa
+        description: Sea-level air pressure in hPa.
+      - name: weather_code
+        description: Meteostat condition code (coco); see seed_elliott_weather_codes.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('seed_elliott_weather_codes')
+                field: weather_code

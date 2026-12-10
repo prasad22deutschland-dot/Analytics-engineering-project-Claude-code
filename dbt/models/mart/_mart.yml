@@ -1,0 +1,106 @@
+version: 2
+
+models:
+  - name: mart_elliott_airport_daily
+    description: >
+      One row per study airport and local day (5 airports x 31 days = 155 rows).
+      Flight performance (departures) next to that day's weather. Used for H1, H2 and H3.
+      cancel_rate = cancelled / scheduled; delay metrics use operated flights only.
+    columns:
+      - name: airport_day_id
+        description: Airport code plus local date.
+        data_tests: [unique, not_null]
+      - name: airport_code
+        description: Study airport.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('seed_elliott_airports')
+                field: airport_code
+      - name: local_date
+        description: Local calendar day.
+        data_tests: [not_null]
+      - name: period
+        description: normal, storm or aftermath.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [normal, storm, aftermath]
+      - name: flights_scheduled
+        description: Departures scheduled that day.
+        data_tests: [not_null]
+      - name: flights_cancelled
+        description: Departures cancelled that day.
+        data_tests: [not_null]
+      - name: cancel_rate
+        description: flights_cancelled / flights_scheduled (null if no flights).
+      - name: cancelled_weather
+        description: Cancellations with BTS code B (weather).
+      - name: cancelled_carrier
+        description: Cancellations with BTS code A (airline's own cause).
+      - name: avg_dep_delay_min
+        description: Average departure delay of operated flights, minutes.
+      - name: snow_hours
+        description: Hours that day with a snow condition code.
+      - name: weather_hours
+        description: Weather hours observed that day (24 expected).
+
+  - name: mart_elliott_airport_hourly
+    description: >
+      One row per study airport and local hour (Dec 2022). Scheduled departures in that
+      hour joined to the weather observed in the same hour. Used for H3 at hourly level.
+    columns:
+      - name: airport_hour_id
+        description: Airport code plus local hour.
+        data_tests: [unique, not_null]
+      - name: airport_code
+        description: Study airport.
+        data_tests: [not_null]
+      - name: observed_at_local
+        description: Local hour.
+        data_tests: [not_null]
+      - name: period
+        description: normal, storm or aftermath.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [normal, storm, aftermath]
+      - name: departures_scheduled
+        description: Departures scheduled in this hour (0 if none).
+        data_tests: [not_null]
+      - name: departures_cancelled
+        description: Of those, how many were cancelled.
+        data_tests: [not_null]
+      - name: cancel_rate
+        description: departures_cancelled / departures_scheduled (null if no departures).
+
+  - name: mart_elliott_airline_daily
+    description: >
+      One row per airline and day, nationwide (all US airports). Compares airlines'
+      cancellations and causes over the storm period. Used for H4 (e.g. Southwest).
+    columns:
+      - name: airline_day_id
+        description: Airline code plus date.
+        data_tests: [unique, not_null]
+      - name: airline_code
+        description: IATA airline code (WN = Southwest).
+        data_tests: [not_null]
+      - name: flight_date
+        description: Flight date.
+        data_tests: [not_null]
+      - name: period
+        description: normal, storm or aftermath.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [normal, storm, aftermath]
+      - name: flights_scheduled
+        description: Flights scheduled nationwide by this airline that day.
+        data_tests: [not_null]
+      - name: cancel_rate
+        description: Share of the airline's flights cancelled that day.
+        data_tests: [not_null]

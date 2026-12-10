@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw tables written by load/load_raw.py (all values as loaded, no transformation).
+    schema: "{{ target.schema }}"
+    tables:
+      - name: raw_flights
+        description: >
+          BTS On-Time Performance, December 2022, all US flights.
+          37 source columns, names lowercased, every value stored as TEXT.
+      - name: raw_weather_hourly
+        description: >
+          One row per Meteostat API response (hourly, UTC). The untouched
+          response is in the JSONB column `response`; hours are in response -> 'data'.

@@ -1,0 +1,28 @@
+weather_code,condition,is_snow,is_freezing_precip
+1,Clear,false,false
+2,Fair,false,false
+3,Cloudy,false,false
+4,Overcast,false,false
+5,Fog,false,false
+6,Freezing Fog,false,true
+7,Light Rain,false,false
+8,Rain,false,false
+9,Heavy Rain,false,false
+10,Freezing Rain,false,true
+11,Heavy Freezing Rain,false,true
+12,Sleet,false,true
+13,Heavy Sleet,false,true
+14,Light Snowfall,true,false
+15,Snowfall,true,false
+16,Heavy Snowfall,true,false
+17,Rain Shower,false,false
+18,Heavy Rain Shower,false,false
+19,Sleet Shower,false,true
+20,Heavy Sleet Shower,false,true
+21,Snow Shower,true,false
+22,Heavy Snow Shower,true,false
+23,Lightning,false,false
+24,Hail,false,false
+25,Thunderstorm,false,false
+26,Heavy Thunderstorm,false,false
+27,Storm,false,false

@@ -1,0 +1,6 @@
+airport_code,station_id,airport_name,city,iana_tz,role
+DEN,72565,Denver International Airport,Denver,America/Denver,storm
+ORD,72530,Chicago O'Hare International Airport,Chicago,America/Chicago,storm
+MDW,72534,Chicago Midway International Airport,Chicago,America/Chicago,storm
+BUF,72528,Buffalo Niagara International Airport,Buffalo,America/New_York,storm
+PHX,72278,Phoenix Sky Harbor International Airport,Phoenix,America/Phoenix,control
